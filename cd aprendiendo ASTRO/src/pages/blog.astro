@@ -1,3 +1,7 @@
+---
+const pageTitle = "Mi Blog en Astro";
+---
+
 <html lang="es">
     <head>
         <meta charset="utf-8" />
@@ -5,7 +9,7 @@
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
 
-        <title>Mi sitio Astro</title>
+        <title>{pageTitle}</title>
     </head>
 
     <body>
@@ -13,15 +17,24 @@
         <a href="/about"> segunda pagina</a>
         <a href="/blog"> tercera pagina</a>
 
-        <h1>Blog</h1>
+        <h1>{pageTitle}</h1>
         <h2>Tercera pagina blog de astro</h2>
 
-        <p>
-            La pagina poco a pco cambiara a medida que vaya aprendiendo 
-        </p>
+        <p>La pagina poco a pco cambiara a medida que vaya aprendiendo</p>
 
-        <p>
-            Mi primnera pagina en un framework con astro
-        </p>
+        <p>Mi primnera pagina en un framework con astro</p>
+
+        <ul>
+            <li>
+                <a href="/posts/post-1">Publicaión 1</a>
+            </li>
+            <li>
+                <a href="/posts/post-2">Publicaión 2</a>
+            </li>
+            <li>
+                <a href="/posts/post-3">Publicaión 3</a>
+            </li>
+        </ul>
+
     </body>
 </html>

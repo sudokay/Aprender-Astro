@@ -1,4 +1,5 @@
 ---
+const pageTitle = "Mi primera pagina";
 ---
 
 <html lang="es">
@@ -8,7 +9,7 @@
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
 
-        <title>Mi sitio Astro</title>
+        <title>{pageTitle}</title>
     </head>
 
     <body>
@@ -16,7 +17,7 @@
         <a href="/about"> segunda pagina</a>
         <a href="/blog"> tercera pagina</a>
 
-        <h1>Astro</h1>
+        <h1>{pageTitle}</h1>
 
     </body>
 </html>

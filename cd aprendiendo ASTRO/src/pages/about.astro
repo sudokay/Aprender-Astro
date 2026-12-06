@@ -1,3 +1,20 @@
+---
+const pageTitle = "Sobre Mi Aprendizaje en Astro";
+
+const identity = {
+    firstName: "Samuel",
+    contry:"Colombia",
+    occupation: "Programador y Analista y desarrollador de software",
+    hobbies: ["Ver Anime","Jugar videojuegos", "leer libros o mangas de fantasia"],
+};
+
+const skills = ["HTML", "CSS", "JavaScript", "Python","Astro","Analista en desarrollo de software"];
+
+const happy = true;
+const finished = false;
+let goal = 5;
+---
+
 <html lang="es">
     <head>
         <meta charset="utf-8" />
@@ -5,7 +22,7 @@
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
 
-        <title>Mi sitio Astro</title>
+        <title>{pageTitle}</title>
     </head>
 
     <body>
@@ -13,19 +30,31 @@
         <a href="/about"> segunda pagina</a>
         <a href="/blog"> tercera pagina</a>
 
-        <h1>Sobre mi</h1>
+        <h1>{pageTitle}</h1>
         <h2>... ¡mi nuevo sitio Astro!</h2>
 
         <p>
-            Estoy trabajando en el tutorial introduccion de Astro. Esta es la
-            segunda pagina de mi sitio web, ¡ y es la priemra que he construdio
-            yo mismo!
+            Unos datos sobre mí:
         </p>
 
+        <ul>
+            <li>Me llamo {identity.firstName}</li>
+            <li>Vivo en {identity.contry} y trabajo como {identity.occupation}</li>
+            {identity.hobbies.length >= 2 &&
+                <li>Dos de mis aficciones son: {identity.hobbies[0]} y {identity.hobbies[1]}</li>
+            }
+            <li></li>
+        </ul>
+        
         <p>
-            Este sitio se irá actualizando a medida que vaya completando más
-            partes del tutorial,¡ asi que no dejes de visitarlo para que veas
-            como va mi viaje!
+            Mis habilidades son:
         </p>
+        <ul>
+            {skills.map((skill) => <li>{skill}</li>)}
+        </ul>
+
+        {happy && <p> ¡Estoy feliz de aprender Astro!</p>}
+        {finished && <p> ¡He terminado este tutorial!</p>}
+        {goal === 3 ? <p>Mi objetivo es terminar en 3 dias.</p>: <p>Mi objetivo no son 3 días</p>}
     </body>
 </html>
